@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>綠鬃蜥天下第十班｜水電技師／配線師傅招募</title>
+  <meta name="description" content="綠鬃蜥天下第十班招募水電技師、半技師、學徒、機電配線與弱電施工夥伴。有機會參與大型數據中心相關工程，實務實戰、技術升級、長期發展。" />
+  <style>
+    :root {
+      --bg: #071008;
+      --bg-2: #0d1b10;
+      --green: #78d322;
+      --green-2: #a6ff3d;
+      --text: #f2f7ef;
+      --muted: #b8c8b2;
+      --card: rgba(255,255,255,0.06);
+      --line: rgba(166,255,61,0.22);
+      --danger: #ffdd66;
+      --shadow: 0 24px 80px rgba(0,0,0,.45);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 8%, rgba(120,211,34,.22), transparent 26%),
+        radial-gradient(circle at 85% 20%, rgba(120,211,34,.16), transparent 32%),
+        linear-gradient(180deg, #050905 0%, var(--bg) 44%, #030603 100%);
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(4, 9, 5, .82);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: .02em;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, var(--green), #244f12);
+      color: #071008;
+      font-size: 24px;
+      box-shadow: 0 0 28px rgba(120,211,34,.28);
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: -4px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-weight: 900;
+      letter-spacing: .04em;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 38px rgba(120,211,34,.28);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green-2), var(--green));
+      color: #081006;
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--line);
+      color: var(--text);
+      background: rgba(255,255,255,.04);
+    }
+
+    .hero {
+      position: relative;
+      padding: 86px 0 64px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr .88fr;
+      gap: 46px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--green-2);
+      background: rgba(120,211,34,.08);
+      font-weight: 900;
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(42px, 7vw, 82px);
+      line-height: 1.02;
+      letter-spacing: -0.06em;
+    }
+
+    h1 span {
+      color: var(--green-2);
+      text-shadow: 0 0 30px rgba(166,255,61,.2);
+    }
+
+    .lead {
+      font-size: clamp(18px, 2.2vw, 24px);
+      color: #e5f2df;
+      margin: 0 0 28px;
+      max-width: 720px;
+      font-weight: 700;
+    }
+
+    .sublead {
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 0 34px;
+      font-size: 16px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .stat {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.045);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--green-2);
+      font-size: 23px;
+      line-height: 1.1;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .visual-card {
+      position: relative;
+      min-height: 520px;
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(120,211,34,.16), transparent 30%),
+        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+    }
+
+    .visual-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(115deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,.55) 60%),
+        url("https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1200&q=80") center/cover;
+      opacity: .52;
+    }
+
+    .iguana {
+      position: absolute;
+      inset: 28px 28px auto;
+      padding: 28px;
+      border-radius: 26px;
+      border: 1px solid rgba(166,255,61,.28);
+      background: rgba(3,8,4,.68);
+      backdrop-filter: blur(10px);
+    }
+
+    .iguana-face {
+      width: 122px;
+      height: 122px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 64px;
+      background: radial-gradient(circle at 30% 25%, var(--green-2), var(--green) 42%, #14310b 75%);
+      box-shadow: 0 0 60px rgba(120,211,34,.42);
+      margin-bottom: 20px;
+    }
+
+    .iguana h2 {
+      margin: 0 0 8px;
+      font-size: 34px;
+      line-height: 1.1;
+    }
+
+    .iguana p {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .badge-row {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: 28px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .mini-badge {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(3,8,4,.72);
+      border: 1px solid rgba(166,255,61,.22);
+      font-weight: 900;
+    }
+
+    .mini-badge span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    section {
+      padding: 74px 0;
+      border-top: 1px solid rgba(166,255,61,.12);
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 34px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(30px, 4.2vw, 48px);
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      padding: 24px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      min-height: 190px;
+    }
+
+    .icon {
+      font-size: 34px;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 21px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.025));
+      padding: 32px;
+    }
+
+    .panel ul {
+      margin: 0;
+      padding-left: 22px;
+      color: #e8f4e1;
+    }
+
+    .panel li {
+      margin: 10px 0;
+    }
+
+    .highlight {
+      background:
+        linear-gradient(135deg, rgba(120,211,34,.18), rgba(255,255,255,.04)),
+        var(--card);
+      border-color: rgba(166,255,61,.34);
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .benefit {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255,255,255,.045);
+    }
+
+    .benefit strong {
+      display: block;
+      color: var(--green-2);
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .form-wrap {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .google-form-card {
+      background: #f7faf3;
+      color: #12200f;
+      padding: 18px;
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-title {
+      margin: 0 0 4px;
+      color: #12200f;
+      font-size: 30px;
+    }
+
+    .form-note {
+      margin: 0 0 20px;
+      color: #506247;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 900;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #d4ddcd;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font: inherit;
+      background: white;
+      color: #12200f;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 4px rgba(120,211,34,.18);
+    }
+
+    .submit {
+      width: 100%;
+      margin-top: 8px;
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 17px;
+    }
+
+    .google-form-frame {
+      display: block;
+      width: 100%;
+      min-height: 920px;
+      border: 0;
+      border-radius: 18px;
+      background: white;
+    }
+
+    .form-fallback {
+      margin: 14px 0 0;
+      text-align: center;
+      color: #506247;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .form-fallback a {
+      color: #2f7d0e;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .privacy {
+      font-size: 13px;
+      color: #63745b;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    footer {
+      padding: 34px 0;
+      color: var(--muted);
+      border-top: 1px solid rgba(166,255,61,.12);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .sticky-cta {
+      display: none;
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 40;
+      box-shadow: 0 16px 48px rgba(0,0,0,.45);
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 54px; }
+      .hero-grid,
+      .split,
+      .form-wrap {
+        grid-template-columns: 1fr;
+      }
+      .visual-card { min-height: 430px; }
+      .cards,
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .benefits {
+        grid-template-columns: 1fr;
+      }
+      .sticky-cta {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: min(100% - 28px, 1120px);
+      }
+      .brand strong {
+        font-size: 16px;
+      }
+      .hero-actions {
+        flex-direction: column;
+      }
+      .btn {
+        width: 100%;
+      }
+      .cards,
+      .stats,
+      .badge-row {
+        grid-template-columns: 1fr;
+      }
+      .visual-card {
+        min-height: 560px;
+      }
+      .iguana {
+        inset: 18px 18px auto;
+        padding: 22px;
+      }
+      .google-form-card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="回到首頁">
+        <div class="brand-mark">🦎</div>
+        <div>
+          <strong>綠鬃蜥｜天下第十班</strong>
+          <small>10TH TEAM · PROFESSIONAL ELECTRICAL</small>
+        </div>
+      </a>
+      <div class="nav-links" aria-label="主選單">
+        <a href="#work">工作內容</a>
+        <a href="#benefits">休假福利</a>
+        <a href="#target">招募對象</a>
+        <a href="#apply">立即登錄</a>
+      </div>
+      <a class="btn btn-primary" href="#apply">立即登錄 ⚡</a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <header class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">有機會參與國際級大型數據中心相關工程</div>
+          <h1>綠鬃蜥<br><span>天下第十班</span></h1>
+          <p class="lead">水電技師／配線師傅招募中。實務實戰強，做中學、學中做，跟對工班，前途似錦。</p>
+          <p class="sublead">
+            我們正在找願意上現場、重品質、守安全、能與團隊配合的水電夥伴。
+            這不只是一般水電工作，而是走向智慧建築、機電整合、數據中心與高規格工程的機會。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#apply">我要留下資料</a>
+            <a class="btn btn-ghost" href="#work">先看工作內容</a>
+          </div>
+          <div class="stats" aria-label="團隊亮點">
+            <div class="stat"><strong>實戰</strong><span>現場導向訓練</span></div>
+            <div class="stat"><strong>專業</strong><span>品質安全紀律</span></div>
+            <div class="stat"><strong>升級</strong><span>大型案場經驗</span></div>
+            <div class="stat"><strong>長期</strong><span>穩定合作發展</span></div>
+          </div>
+        </div>
+
+        <div class="visual-card" aria-label="綠鬃蜥天下第十班主視覺">
+          <div class="iguana">
+            <div class="iguana-face">🦎</div>
+            <h2>有活力，也有紀律</h2>
+            <p>像綠鬃蜥一樣敏捷、穩定、敢衝現場。用專業態度，把每一次施工做到位。</p>
+          </div>
+          <div class="badge-row">
+            <div class="mini-badge">實務實戰強<span>現場能力才是真本事</span></div>
+            <div class="mini-badge">技術升級<span>走向高規格工程</span></div>
+            <div class="mini-badge">團隊作戰<span>聽指揮、重配合</span></div>
+            <div class="mini-badge">安全第一<span>品質與安全不妥協</span></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="work">
+      <div class="container">
+        <div class="section-head">
+          <h2>做水電，也可以做到頂尖工程</h2>
+          <p>未來的水電技術，會連結到智慧建築、數據中心、能源管理、自動控制與大型機電工程。</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="icon">🔌</div>
+            <h3>機電配線</h3>
+            <p>依工程規範進行配線、拉線、端接與現場施工協作。</p>
+          </article>
+          <article class="card">
+            <div class="icon">🧰</div>
+            <h3>管線配置</h3>
+            <p>配管、線槽、現場整理與配合工頭每日任務安排。</p>
+          </article>
+          <article class="card">
+            <div class="icon">🖥️</div>
+            <h3>弱電網路</h3>
+            <p>弱電、網路線、控制線施工，累積機房與高規格案場經驗。</p>
+          </article>
+          <article class="card">
+            <div class="icon">🏗️</div>
+            <h3>大型案場</h3>
+            <p>有機會接觸數據中心、科技廠、機房等大型工程環境。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="benefits">
+      <div class="container">
+        <div class="section-head">
+          <h2>休假與福利，讓你安心打拼</h2>
+          <p>依工程案場與實際班表協調，重視效率，也重視夥伴休息與安全。</p>
+        </div>
+        <div class="benefits">
+          <div class="benefit">
+            <strong>彈性休假制度</strong>
+            依案場工期與班表安排，可討論固定休假或輪休方式。
+          </div>
+          <div class="benefit">
+            <strong>穩定工程機會</strong>
+            表現良好者可長期配合，累積穩定案場與實作經驗。
+          </div>
+          <div class="benefit">
+            <strong>技術與收入升級</strong>
+            技術能力提升後，收入與職涯發展空間更大。
+          </div>
+          <div class="benefit">
+            <strong>師傅帶領</strong>
+            透過現場實務學習，讓半技師與學徒逐步養成戰力。
+          </div>
+          <div class="benefit">
+            <strong>安全品質文化</strong>
+            配合工地安全規範，重視防護、紀律與施工品質。
+          </div>
+          <div class="benefit">
+            <strong>大型案場履歷</strong>
+            有機會累積高規格工程經驗，強化未來市場競爭力。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="target">
+      <div class="container split">
+        <div class="panel highlight">
+          <h2>我們正在找這樣的你</h2>
+          <ul>
+            <li>具水電、配線、配管、拉線、端接經驗者佳。</li>
+            <li>水電技師、半技師、學徒皆可登錄。</li>
+            <li>機電配線、弱電、網路線、控制線施工人員歡迎。</li>
+            <li>能配合工地規範與團隊指揮。</li>
+            <li>態度積極、守時負責、願意長期發展。</li>
+            <li>有大型案場、科技廠、機房、數據中心經驗者優先。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2>加入天下第十班的價值</h2>
+          <p>
+            水電不只是拉線配管，而是未來智慧城市、數據中心、能源管理與自動控制的核心技術。
+            加入綠鬃蜥天下第十班，讓你的現場能力、工程履歷與技術價值一起升級。
+          </p>
+          <p style="font-size: 26px; font-weight: 900; color: var(--green-2); margin-bottom: 0;">
+            一技在身，天下可行；<br>跟對工班，前途似錦。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="apply">
+      <div class="container form-wrap">
+        <div class="section-head">
+          <div class="eyebrow">立即登錄，等待工頭聯繫</div>
+          <h2>留下資料，加入綠鬃蜥天下第十班</h2>
+          <p>
+            請填寫基本資料、經驗與可上工時間。工頭會依照你的地區、技能與合作方式安排後續聯繫。
+          </p>
+          <p style="color: var(--danger); font-weight: 900;">
+            提醒：表單資料將送至 Google 表單，請確認填寫內容正確後再送出。
+          </p>
+        </div>
+
+        <div class="google-form-card">
+          <h2 class="form-title">招募登錄表</h2>
+          <p class="form-note">請依序填寫 9 項招募資料，送出後工頭會依內容安排後續聯繫。</p>
+
+          <iframe
+            class="google-form-frame"
+            src="https://docs.google.com/forms/d/e/1FAIpQLSfIDdD6hbj1uE-Yz3OkwsKFrDGjZ0abIZaPE-fzqvIdmPwxqg/viewform?embedded=true"
+            loading="lazy"
+            title="綠鬃蜥智能水電班人才招募 Google 表單">載入中…</iframe>
+
+          <p class="form-fallback">
+            若表單無法顯示，請
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfIDdD6hbj1uE-Yz3OkwsKFrDGjZ0abIZaPE-fzqvIdmPwxqg/viewform?usp=header" target="_blank" rel="noopener">開啟 Google 表單</a>
+            填寫。
+          </p>
+          <p class="privacy">送出即表示同意將資料作為招募聯繫用途。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a class="btn btn-primary sticky-cta" href="#apply">立即登錄，加入天下第十班 ⚡</a>
+
+  <footer>
+    <div class="container">
+      綠鬃蜥天下第十班｜水電技師／配線師傅招募頁 © 2026
+    </div>
+  </footer>
+</body>
+</html>
